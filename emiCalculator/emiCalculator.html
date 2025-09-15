@@ -1,0 +1,104 @@
+<template>
+  <lightning-card class="cardpan" title={label.titleLabel}  icon-name="standard:number_input">
+      <div class="slds-grid slds-gutters slds-wrap">
+         <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+         
+             <div class="slds-m-horizontal_medium">
+             <lightning-input label={label.amountLabel} type="number" name="Amount1" value={amount}
+             onchange={onInputChangeHandler} required></lightning-input>
+             <div class="slds-m-bottom_small">               
+              <input type="range" min={label.min_Amt}  max={label.max_Amt}  value={amount} 
+              class="slider" oninput={onInputChangeHandler}  name="Amount1"  />
+              <div class="rangevalue">
+                  <span class="slds-text-align_left inputleftspan">
+                    {label.lbl_min_Amt}
+                    </span>
+                  
+                  <span class="slds-text-align_right inputrightspan">
+                    {label.lbl_max_Amt}
+                    </span>
+              </div>
+             </div>
+         <lightning-input label={label.tenureLabel} type="number" name="tenure1" value={tenure}
+             onchange={onInputChangeHandler} required></lightning-input>
+
+             <div class="slds-m-bottom_small">
+              <input type="range" min={label.lbl_min_ten} max={label.lbl_max_ten}  value={tenure} 
+              class="slider" oninput={onInputChangeHandler}  name="tenure1"  />
+               <div class="rangevalue">
+              <span class="slds-text-align_left inputleftspan">
+                {label.lbl_min_ten}
+              </span>    
+              <span class="slds-text-align_right inputrightspan">
+                {label.lbl_max_ten}
+              </span>
+              </div>
+             </div>
+             <lightning-input label={label.rateLabel} type="number" step="0.01" name="rate1" value={rate}
+             onchange={onInputChangeHandler} required></lightning-input>
+             <div class="slds-m-bottom_small">
+              <input type="range" min={label.lbl_min_Int}  max={label.lbl_max_Int}  value={rate} 
+              class="slider" step="0.01" oninput={onInputChangeHandler}  name="rate1"  />
+              <div class="rangevalue">
+              <span class="slds-text-align_left inputleftspan">
+                {label.lbl_min_Int}
+              </span>
+          
+              <span class="slds-text-align_right inputrightspan">
+                {label.lbl_max_Int}
+              </span>
+          </div>
+             </div>
+         <lightning-layout horizontal-align="space">
+            <!-- <lightning-layout-item padding="around-small" ></lightning-layout-item>
+            <lightning-layout-item padding="around-small" ></lightning-layout-item> -->
+             <lightning-layout-item padding="around-small" >
+                 <lightning-button variant="brand" label={label.resetLabel} onclick={onResetButtonCLick}></lightning-button>
+             </lightning-layout-item>
+            <!-- <lightning-layout-item padding="around-small"></lightning-layout-item>
+            <lightning-layout-item padding="around-small"></lightning-layout-item> -->
+         </lightning-layout>
+         </div>
+          
+         </div>
+<!-- pie chart layout 3 starts-->
+    
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+             
+                  <div class=" slds-theme_default custom-background slds-m-horizontal_medium slds-p-bottom_small">
+                      <canvas class="pie-chart" width="5" height="5" lwc:dom="manual"></canvas>
+                  </div>
+             
+            </div>
+   
+<!-- pie chart layout 3 ends-->
+       </div> 
+
+<!-- table & chart layout  starts-->
+ 
+            <div class="scrollTable tblstriped slds-m-horizontal_medium">
+              <lightning-datatable
+                          hide-table-header={hideTableHeader}
+                          data={data3}
+                          columns={columns2}
+                          key-field="id2"
+                          hide-checkbox-column = "true"
+                          > 
+              </lightning-datatable>
+            </div>
+  
+            <div class="slds-p-top_small  slds-p-bottom_small slds-text-align_center">
+              <lightning-button variant="brand" label={label.downloadLabel} 
+                    title={label.downloadLabel} onclick={downloadEmiDetail}>
+              </lightning-button>
+            </div>
+
+            <div class="slds-theme_default custom-background slds-m-horizontal_medium">
+              <canvas class="chart" width="50" height="14" lwc:dom="manual">
+              </canvas>
+            </div>
+ 
+
+<!-- table & chart layout  eds-->
+  </lightning-card>
+ </template>
